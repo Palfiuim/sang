@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SANG — San Andreas National Guard | Portland</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0a;
+  --card:#171717;
+  --card2:#1f1f1f;
+  --border:rgba(255,255,255,0.08);
+  --border2:rgba(255,255,255,0.14);
+  --pink:#e0015b;
+  --pink2:#ff1a6e;
+  --pink-bg:rgba(224,1,91,0.10);
+  --pink-bd:rgba(224,1,91,0.30);
+  --pink-bd2:rgba(224,1,91,0.50);
+  --fg:#fafafa;
+  --muted:#a3a3a3;
+  --muted2:#6b6b6b;
+  --mono:'JetBrains Mono',monospace;
+  --sans:'Inter',sans-serif;
+  --rubik:'Rubik',sans-serif;
+  --green:#6fcf97;
+  --green-bg:rgba(111,207,151,0.10);
+  --green-bd:rgba(111,207,151,0.25);
+  --red2:#e68080;
+  --red-bg:rgba(230,128,128,0.10);
+  --red-bd:rgba(230,128,128,0.25);
+  --yellow:#f2c94c;
+  --yellow-bg:rgba(242,201,76,0.10);
+  --yellow-bd:rgba(242,201,76,0.25);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:#333;border-radius:3px}
+
+/* ─── NAVBAR ─── */
+.navbar{
+  position:fixed;top:0;left:0;right:0;height:64px;
+  background:rgba(10,10,10,0.93);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--pink-bd);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2rem;z-index:200;gap:1rem;
+}
+.nav-brand{display:flex;align-items:center;gap:.75rem;cursor:pointer;flex-shrink:0;text-decoration:none}
+.nav-logo-wrap{display:flex;flex-direction:column;line-height:1}
+.nav-logo-top{font-family:var(--rubik);font-weight:800;font-size:1.05rem;color:#fff;letter-spacing:-.5px}
+.nav-logo-bot{
+  font-family:var(--rubik);font-weight:800;font-size:1.05rem;
+  background:var(--pink);color:#fff;
+  padding:0 5px;display:inline-block;letter-spacing:-.5px;
+  border-radius:3px;margin-top:1px;
+}
+.nav-links{
+  display:flex;align-items:center;gap:.1rem;
+  background:rgba(38,38,38,0.6);backdrop-filter:blur(4px);
+  padding:.25rem;border-radius:2rem;
+}
+.nav-link{
+  background:transparent;border:none;
+  padding:.45rem 1.1rem;font-family:var(--mono);font-size:.65rem;
+  font-weight:500;letter-spacing:1.2px;color:var(--muted);
+  border-radius:2rem;cursor:pointer;transition:all .2s;
+}
+.nav-link:hover{color:var(--pink);background:var(--pink-bg)}
+.nav-link.active{background:rgba(224,1,91,.15);color:var(--pink);box-shadow:0 0 0 1px var(--pink-bd)}
+.nav-right{display:flex;gap:.7rem;align-items:center;flex-shrink:0}
+.discord-btn{
+  background:#5865f2;border:none;border-radius:2rem;
+  padding:.4rem 1rem;font-family:var(--mono);font-size:.65rem;
+  font-weight:600;letter-spacing:.8px;color:#fff;
+  display:inline-flex;align-items:center;gap:.4rem;
+  cursor:pointer;text-decoration:none;transition:opacity .2s;
+}
+.discord-btn svg{width:13px;height:13px;fill:#fff;flex-shrink:0}
+.discord-btn:hover{opacity:.85}
+.login-btn{
+  background:transparent;border:1px solid var(--pink-bd2);
+  border-radius:2rem;padding:.38rem 1rem;
+  font-family:var(--mono);font-size:.65rem;font-weight:500;
+  letter-spacing:1.2px;color:var(--pink);cursor:pointer;
+  transition:all .2s;display:flex;align-items:center;gap:.4rem;
+}
+.login-btn:hover{background:var(--pink-bg);border-color:var(--pink)}
+.login-btn svg{width:14px;height:14px;fill:var(--pink)}
+
+/* ─── LAYOUT ─── */
+.page-wrap{padding-top:64px}
+section.screen{display:none;min-height:calc(100vh - 64px);animation:fadein .25s ease}
+section.screen.active{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── HOME HERO ─── */
+.hero{
+  min-height:86vh;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:4rem 5rem 3rem;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 70% 45% at 50% 0%,rgba(224,1,91,.07),transparent 65%);
+}
+.hero-tag{
+  font-family:var(--mono);font-size:.65rem;letter-spacing:3px;
+  text-transform:uppercase;color:var(--pink);margin-bottom:1rem;
+}
+.hero-h1{
+  font-family:var(--mono);font-size:clamp(2.4rem,5.5vw,4.2rem);
+  font-weight:700;letter-spacing:-.02em;color:#fff;line-height:1.08;
+  max-width:800px;margin-bottom:1rem;
+}
+.hero-h1 span{color:var(--pink)}
+.hero-sub{font-size:.9rem;color:var(--muted);max-width:520px;line-height:1.75;margin-bottom:1.8rem}
+.hero-est{
+  font-family:var(--mono);font-size:.62rem;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--muted2);margin-bottom:1.6rem;
+}
+.hero-actions{display:flex;gap:.9rem;margin-bottom:2.2rem;flex-wrap:wrap}
+.btn-primary{
+  background:var(--pink);border:none;padding:.68rem 1.8rem;
+  font-family:var(--mono);font-weight:700;letter-spacing:1px;font-size:.7rem;
+  color:#fff;cursor:pointer;transition:background .2s;border-radius:.25rem;
+  display:inline-flex;align-items:center;gap:.5rem;
+}
+.btn-primary:hover{background:var(--pink2)}
+.btn-outline{
+  background:transparent;border:1px solid var(--pink-bd2);padding:.68rem 1.8rem;
+  font-family:var(--mono);font-weight:500;font-size:.7rem;letter-spacing:1px;
+  color:var(--pink);cursor:pointer;transition:all .2s;border-radius:.25rem;
+}
+.btn-outline:hover{background:var(--pink-bg);border-color:var(--pink)}
+.hero-stats{
+  display:flex;gap:3rem;border-top:1px solid rgba(224,1,91,.2);
+  padding-top:1.6rem;flex-wrap:wrap;
+}
+.h-stat-num{font-family:var(--mono);font-size:1.55rem;font-weight:600;color:#fff}
+.h-stat-lbl{font-size:.65rem;letter-spacing:1.5px;color:var(--muted);text-transform:uppercase;margin-top:3px}
+
+/* ─── SECTION COMMON ─── */
+.section-wrap{padding:3.5rem 5rem;border-top:1px solid rgba(224,1,91,.13)}
+.section-tag{
+  font-family:var(--mono);font-size:.62rem;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--pink);margin-bottom:.7rem;
+  display:inline-block;background:var(--pink-bg);border:1px solid var(--pink-bd);
+  padding:.15rem .7rem;border-radius:2rem;
+}
+.section-title{
+  font-family:var(--mono);font-size:1.75rem;font-weight:600;
+  color:#fff;margin-bottom:1rem;letter-spacing:-.5px;
+}
+.section-sub{font-size:.87rem;color:var(--muted);max-width:640px;line-height:1.75;margin-bottom:2rem}
+
+/* ─── LEADERS GRID ─── */
+.leaders-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  gap:1px;background:rgba(224,1,91,.12);
+  border:1px solid rgba(224,1,91,.18);margin-top:2rem;
+}
+.leader-card{
+  background:var(--card);padding:1.6rem 1.4rem;transition:background .15s;
+}
+.leader-card:hover{background:var(--card2)}
+.leader-clear{font-family:var(--mono);font-size:.58rem;letter-spacing:1.2px;color:var(--pink);opacity:.7;margin-bottom:.4rem;text-transform:uppercase}
+.leader-lbl{font-size:.65rem;letter-spacing:1px;color:var(--muted);font-family:var(--mono);text-transform:uppercase;margin-bottom:.3rem}
+.leader-name{font-family:var(--mono);font-size:1.05rem;font-weight:600;color:#fff;margin-bottom:.4rem}
+.leader-pos{font-size:.72rem;color:var(--muted);margin-bottom:.7rem}
+.leader-discord{font-family:var(--mono);font-size:.7rem;color:var(--pink);opacity:.8}
+
+/* ─── DEPT CARDS (FIB style) ─── */
+.dept-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+  gap:1rem;margin-top:2rem;
+}
+.dept-card{
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:.75rem;padding:1.5rem;cursor:pointer;
+  transition:border-color .2s,background .2s;position:relative;overflow:hidden;
+}
+.dept-card:hover{border-color:var(--pink-bd2);background:var(--card2)}
+.dept-card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1rem}
+.dept-abbr-pill{
+  background:var(--pink);color:#fff;font-family:var(--mono);
+  font-size:.7rem;font-weight:700;letter-spacing:1px;
+  padding:.25rem .7rem;border-radius:.3rem;display:inline-block;
+}
+.dept-shield{
+  width:36px;height:36px;border:1px solid var(--border2);
+  border-radius:.4rem;display:flex;align-items:center;justify-content:center;
+  color:var(--muted2);transition:border-color .2s;flex-shrink:0;
+}
+.dept-card:hover .dept-shield{border-color:var(--pink-bd)}
+.dept-card-name{font-family:var(--rubik);font-size:1.15rem;font-weight:700;color:#fff;margin-bottom:.25rem}
+.dept-card-sub{font-size:.78rem;color:var(--muted);margin-bottom:.9rem}
+.dept-card-desc{font-size:.78rem;color:var(--muted);line-height:1.65;margin-bottom:1.2rem}
+.dept-stats-row{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:rgba(255,255,255,.06);
+  border-radius:.4rem;overflow:hidden;margin-bottom:1.2rem;
+}
+.dept-stat-box{background:var(--card2);padding:.6rem .4rem;text-align:center}
+.dept-stat-n{font-family:var(--mono);font-size:.95rem;font-weight:600;color:var(--pink)}
+.dept-stat-l{font-size:.58rem;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-top:2px}
+/* accordion */
+.dept-accordion{border:1px solid var(--border2);border-radius:.4rem;overflow:hidden}
+.dept-acc-head{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:.7rem 1rem;font-size:.8rem;color:var(--fg);
+  cursor:pointer;transition:background .15s;font-family:var(--sans);font-weight:500;
+}
+.dept-acc-head:hover{background:rgba(255,255,255,.04)}
+.dept-acc-arrow{width:16px;height:16px;transition:transform .25s;color:var(--muted);flex-shrink:0}
+.dept-acc-body{display:none;padding:.9rem 1rem 1rem;border-top:1px solid var(--border)}
+.dept-acc-body.open{display:block}
+.acc-section-lbl{
+  font-family:var(--mono);font-size:.58rem;letter-spacing:2px;
+  text-transform:uppercase;color:var(--muted2);margin-bottom:.5rem;
+  margin-top:.8rem;
+}
+.acc-section-lbl:first-child{margin-top:0}
+.acc-task{
+  display:flex;align-items:baseline;gap:.5rem;
+  font-size:.75rem;color:var(--muted);line-height:1.5;margin-bottom:.3rem;
+}
+.acc-task::before{content:'—';color:var(--pink);flex-shrink:0;font-size:.7rem}
+.acc-staff-group{margin-bottom:.8rem}
+.acc-rank{
+  font-family:var(--mono);font-size:.58rem;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--pink);margin-bottom:.35rem;
+}
+.acc-member{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:.75rem;color:var(--fg);padding:.25rem 0;
+  border-bottom:1px solid rgba(255,255,255,.04);
+}
+.acc-member:last-child{border-bottom:none}
+.acc-member-id{font-family:var(--mono);font-size:.62rem;color:var(--muted2)}
+.acc-member-status{font-size:.58rem;font-family:var(--mono);padding:.15rem .5rem;border-radius:2rem}
+.st-active{background:var(--green-bg);color:var(--green);border:1px solid var(--green-bd)}
+.st-leave{background:var(--yellow-bg);color:var(--yellow);border:1px solid var(--yellow-bd)}
+.st-vacant{background:rgba(255,255,255,.05);color:var(--muted2);border:1px solid var(--border)}
+.dept-apply-btn{
+  width:100%;background:var(--pink);border:none;color:#fff;
+  padding:.7rem;font-family:var(--mono);font-size:.7rem;font-weight:700;
+  letter-spacing:1px;cursor:pointer;border-radius:.4rem;
+  margin-top:1rem;transition:background .2s;
+  display:flex;align-items:center;justify-content:center;gap:.5rem;
+}
+.dept-apply-btn:hover{background:var(--pink2)}
+
+/* ─── APPLICATIONS ─── */
+.app-cards-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));
+  gap:1rem;margin-top:1.5rem;
+}
+.app-card{
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:.75rem;padding:1.6rem;display:flex;flex-direction:column;
+}
+.app-card-badge{
+  display:inline-block;font-family:var(--mono);font-size:.58rem;
+  font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  background:var(--pink);color:#fff;padding:.2rem .7rem;
+  border-radius:.25rem;margin-bottom:1.2rem;align-self:flex-start;
+}
+.app-card-icon{
+  width:52px;height:52px;background:var(--card2);
+  border:1px solid var(--border2);border-radius:.5rem;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:1.2rem;
+}
+.app-card-icon svg{width:22px;height:22px;stroke:var(--muted);stroke-width:1.5;fill:none}
+.app-card-title{font-family:var(--rubik);font-size:1.15rem;font-weight:700;color:#fff;margin-bottom:.5rem}
+.app-card-desc{font-size:.78rem;color:var(--muted);line-height:1.65;margin-bottom:1rem;flex:1}
+.app-req-lbl{font-family:var(--mono);font-size:.58rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted2);margin-bottom:.5rem}
+.app-req-list{list-style:none;margin-bottom:1.4rem}
+.app-req-list li{
+  font-size:.75rem;color:var(--muted);padding:.2rem 0;
+  display:flex;gap:.5rem;align-items:baseline;
+}
+.app-req-list li::before{content:'•';color:var(--pink);flex-shrink:0}
+.app-submit-btn{
+  width:100%;background:var(--pink);border:none;color:#fff;
+  padding:.75rem;font-family:var(--mono);font-size:.7rem;font-weight:700;
+  letter-spacing:1px;cursor:pointer;border-radius:.4rem;
+  transition:background .2s;margin-top:auto;
+  display:flex;align-items:center;justify-content:center;gap:.5rem;
+}
+.app-submit-btn:hover{background:var(--pink2)}
+.app-submit-btn svg{width:14px;height:14px;stroke:#fff;stroke-width:2;fill:none}
+.app-info-box{
+  border:1px solid var(--border2);border-radius:.6rem;
+  padding:1.2rem 1.4rem;max-width:640px;margin-top:2rem;
+}
+.app-info-lbl{font-family:var(--mono);font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted2);margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem}
+.app-info-lbl svg{width:14px;height:14px;stroke:var(--muted2);stroke-width:1.5;fill:none}
+
+/* ─── REQUESTS / PROMO TABLE ─── */
+.req-counts{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:rgba(255,255,255,.06);
+  border:1px solid var(--border2);border-radius:.5rem;
+  overflow:hidden;margin-bottom:1.5rem;max-width:480px;
+}
+.req-count-box{background:var(--card);padding:1.2rem;text-align:center}
+.rc-n{font-family:var(--mono);font-size:1.5rem;font-weight:600;margin-bottom:4px}
+.rc-l{font-size:.6rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.rc-n.pending{color:#ffb347}
+.rc-n.approved{color:var(--green)}
+.rc-n.rejected{color:var(--red2)}
+.filter-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.f-pill{
+  background:transparent;border:1px solid var(--border2);border-radius:2rem;
+  color:var(--muted);padding:.3rem .9rem;font-family:var(--mono);font-size:.6rem;
+  letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .15s;
+}
+.f-pill.on,.f-pill:hover{border-color:var(--pink-bd2);color:var(--pink);background:var(--pink-bg)}
+.table-wrap{
+  border:1px solid rgba(224,1,91,.2);background:var(--card);
+  border-radius:.5rem;overflow:hidden;
+}
+.table-head,.table-row{
+  display:grid;grid-template-columns:1.8fr 1fr 1fr 1.4fr 1fr;
+  align-items:center;padding:.75rem 1rem;
+  border-bottom:1px solid rgba(224,1,91,.1);
+}
+.table-head{background:rgba(224,1,91,.06)}
+.table-head div{font-family:var(--mono);font-size:.58rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted2)}
+.table-row{transition:background .1s}
+.table-row:last-child{border-bottom:none}
+.table-row:hover{background:rgba(255,255,255,.025)}
+.t-name{font-size:.82rem;color:var(--fg);font-weight:500}
+.t-id{font-family:var(--mono);font-size:.65rem;color:var(--muted2)}
+.t-dept-tag{
+  display:inline-block;font-family:var(--mono);font-size:.6rem;
+  letter-spacing:.8px;color:var(--muted);background:rgba(255,255,255,.07);
+  border:1px solid var(--border2);padding:.15rem .6rem;border-radius:.25rem;
+}
+.status-pill{
+  display:inline-flex;align-items:center;gap:.35rem;
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.8px;
+  padding:.2rem .7rem;border-radius:2rem;
+}
+.sp-pending{background:var(--yellow-bg);color:#ffb347;border:1px solid var(--yellow-bd)}
+.sp-approved{background:var(--green-bg);color:var(--green);border:1px solid var(--green-bd)}
+.sp-rejected{background:var(--red-bg);color:var(--red2);border:1px solid var(--red-bd)}
+.sp-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.sp-pending .sp-dot{background:#ffb347}
+.sp-approved .sp-dot{background:var(--green)}
+.sp-rejected .sp-dot{background:var(--red2)}
+.act-btns{display:flex;gap:.4rem}
+.act-btn{
+  border-radius:2rem;padding:.2rem .75rem;font-family:var(--mono);
+  font-size:.6rem;letter-spacing:.5px;cursor:pointer;
+  transition:background .15s;background:transparent;
+}
+.act-approve{border:1px solid var(--green-bd);color:var(--green)}
+.act-approve:hover{background:var(--green-bg)}
+.act-reject{border:1px solid var(--red-bd);color:var(--red2)}
+.act-reject:hover{background:var(--red-bg)}
+
+/* ─── EMPLOYEES (Для сотрудников) ─── */
+.emp-layout{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 64px)}
+.emp-sidebar{
+  background:var(--card);border-right:1px solid var(--border2);
+  padding:1.5rem 0;position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto;
+}
+.emp-sidebar-search{
+  padding:0 1rem 1rem;
+}
+.sidebar-search-input{
+  width:100%;background:rgba(255,255,255,.06);
+  border:1px solid var(--border2);border-radius:.4rem;
+  color:var(--fg);padding:.5rem .75rem;font-size:.78rem;font-family:var(--sans);
+  outline:none;transition:border-color .15s;
+}
+.sidebar-search-input:focus{border-color:var(--pink-bd)}
+.sidebar-search-input::placeholder{color:var(--muted2)}
+.sidebar-item{
+  display:flex;align-items:center;gap:.65rem;
+  padding:.55rem 1rem;font-size:.78rem;color:var(--muted);
+  cursor:pointer;transition:all .15s;border:none;background:none;
+  width:100%;text-align:left;font-family:var(--sans);
+}
+.sidebar-item svg{width:15px;height:15px;stroke:currentColor;stroke-width:1.5;fill:none;flex-shrink:0;opacity:.7}
+.sidebar-item:hover{color:var(--fg);background:rgba(255,255,255,.04)}
+.sidebar-item.active{color:var(--pink);background:var(--pink-bg);font-weight:500}
+.sidebar-item.active svg{opacity:1}
+.sidebar-dot{width:6px;height:6px;border-radius:50%;background:var(--pink);flex-shrink:0;margin-left:auto}
+.emp-content{padding:2.5rem 3rem;overflow-y:auto}
+.emp-header{margin-bottom:2rem}
+.emp-restricted{
+  display:inline-block;font-family:var(--mono);font-size:.58rem;
+  font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  background:var(--pink);color:#fff;padding:.2rem .7rem;
+  border-radius:.25rem;margin-bottom:.9rem;
+}
+.emp-h1{font-family:var(--rubik);font-size:2rem;font-weight:800;color:#fff;margin-bottom:.4rem}
+.emp-sub{font-size:.85rem;color:var(--muted);max-width:560px;line-height:1.7;margin-bottom:1.4rem}
+.emp-open-btn{
+  background:transparent;border:1px solid var(--border2);
+  color:var(--fg);padding:.5rem 1.1rem;font-size:.78rem;
+  border-radius:.35rem;cursor:pointer;transition:all .15s;
+  display:inline-flex;align-items:center;gap:.5rem;font-family:var(--sans);
+}
+.emp-open-btn:hover{border-color:var(--pink-bd);color:var(--pink)}
+.emp-open-btn svg{width:14px;height:14px;stroke:currentColor;stroke-width:1.5;fill:none}
+.emp-stat-row{
+  display:grid;grid-template-columns:repeat(2,auto);
+  gap:.75rem;align-items:start;margin-bottom:1.5rem;justify-content:start;
+}
+.emp-stat-card{
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:.5rem;padding:1rem 1.4rem;min-width:140px;
+}
+.emp-stat-lbl{font-size:.65rem;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+.emp-stat-n{font-family:var(--mono);font-size:1.6rem;font-weight:600;color:#fff}
+.emp-doc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.emp-doc-card{
+  background:var(--card);border:1px solid var(--border2);
+  border-radius:.6rem;padding:1.3rem;transition:border-color .15s;
+}
+.emp-doc-card:hover{border-color:var(--pink-bd)}
+.emp-doc-icon{
+  width:40px;height:40px;background:var(--pink-bg);border:1px solid var(--pink-bd);
+  border-radius:.4rem;display:flex;align-items:center;justify-content:center;
+  margin-bottom:.9rem;
+}
+.emp-doc-icon svg{width:18px;height:18px;stroke:var(--pink);stroke-width:1.5;fill:none}
+.emp-doc-title{font-size:.9rem;font-weight:600;color:#fff;margin-bottom:.4rem}
+.emp-doc-desc{font-size:.75rem;color:var(--muted);line-height:1.6;margin-bottom:1rem}
+.emp-doc-btn{
+  width:100%;background:rgba(255,255,255,.06);border:1px solid var(--border2);
+  color:var(--fg);padding:.55rem;font-size:.72rem;font-family:var(--sans);
+  font-weight:500;cursor:pointer;border-radius:.35rem;transition:all .15s;
+}
+.emp-doc-btn:hover{border-color:var(--pink-bd);color:var(--pink)}
+
+/* ─── PROFILE ─── */
+.profile-locked{
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;min-height:55vh;gap:1rem;text-align:center;
+}
+.lock-box{
+  width:54px;height:54px;background:var(--card2);
+  border:1px solid var(--border2);border-radius:.5rem;
+  display:flex;align-items:center;justify-content:center;margin-bottom:.4rem;
+}
+.lock-box svg{width:22px;height:22px;stroke:var(--muted);stroke-width:1.5;fill:none}
+.profile-locked h2{font-family:var(--mono);font-size:1.1rem;font-weight:600;color:#fff;letter-spacing:.5px}
+.profile-locked p{font-size:.83rem;color:var(--muted);max-width:320px;line-height:1.7}
+.profile-grid{display:grid;grid-template-columns:260px 1fr;gap:1px;background:rgba(255,255,255,.06);border:1px solid var(--border2);border-radius:.6rem;overflow:hidden}
+.profile-left{background:var(--card);padding:1.8rem}
+.profile-avatar{
+  width:60px;height:60px;background:#5865f2;border-radius:.4rem;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:1.3rem;font-weight:700;color:#fff;
+  border:1px solid rgba(88,101,242,.35);margin-bottom:1rem;
+}
+.profile-name{font-family:var(--mono);font-size:1rem;font-weight:600;color:#fff;margin-bottom:.25rem}
+.profile-uid{font-family:var(--mono);font-size:.65rem;color:var(--muted2);letter-spacing:1.5px;margin-bottom:1rem}
+.profile-rank-pill{
+  display:inline-block;background:var(--pink-bg);border:1px solid var(--pink-bd);
+  color:var(--pink);padding:.25rem .9rem;border-radius:2rem;
+  font-family:var(--mono);font-size:.6rem;letter-spacing:1.5px;
+  text-transform:uppercase;margin-bottom:1.5rem;
+}
+.profile-meta{display:flex;flex-direction:column;gap:0}
+.pm-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:.6rem 0;border-bottom:1px solid rgba(255,255,255,.05);
+}
+.pm-row:last-child{border-bottom:none}
+.pm-k{font-size:.65rem;letter-spacing:.8px;text-transform:uppercase;color:var(--muted2)}
+.pm-v{font-family:var(--mono);font-size:.75rem;color:var(--fg)}
+.pm-v.ok{color:var(--green)}
+.profile-right{background:var(--card);padding:1.8rem}
+.pr-section{margin-bottom:2rem}
+.pr-section-title{
+  font-family:var(--mono);font-size:.58rem;letter-spacing:2px;
+  text-transform:uppercase;color:var(--muted2);
+  padding-bottom:.6rem;border-bottom:1px solid rgba(255,255,255,.06);
+  margin-bottom:.9rem;
+}
+.history-row{
+  display:flex;align-items:center;gap:.9rem;padding:.7rem .9rem;
+  border:1px solid var(--border);border-radius:.35rem;margin-bottom:.45rem;
+  background:var(--card2);
+}
+.hist-icon{font-size:.9rem;opacity:.8}
+.hist-title{font-size:.8rem;color:var(--fg);margin-bottom:2px}
+.hist-date{font-family:var(--mono);font-size:.6rem;color:var(--muted2)}
+.inv-row{
+  display:flex;align-items:center;gap:.8rem;padding:.55rem .8rem;
+  border:1px solid var(--border);border-radius:.35rem;margin-bottom:.4rem;
+}
+.inv-icon{
+  width:30px;height:30px;background:var(--card2);border:1px solid var(--border);
+  border-radius:.3rem;display:flex;align-items:center;justify-content:center;
+  font-size:.85rem;flex-shrink:0;
+}
+.inv-name{font-size:.78rem;color:var(--fg)}
+.inv-date{font-family:var(--mono);font-size:.6rem;color:var(--muted2);margin-top:1px}
+
+/* ─── MODALS ─── */
+.overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.82);
+  backdrop-filter:blur(10px);z-index:300;
+  display:flex;align-items:center;justify-content:center;padding:1rem;
+  opacity:0;pointer-events:none;transition:opacity .2s;
+}
+.overlay.open{opacity:1;pointer-events:all}
+.modal{
+  background:var(--card);border:1px solid var(--pink-bd);
+  border-radius:.65rem;width:100%;max-width:520px;max-height:90vh;
+  overflow-y:auto;padding:2rem;
+  transform:translateY(8px);transition:transform .2s;
+}
+.overlay.open .modal{transform:translateY(0)}
+.modal-lbl{font-family:var(--mono);font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:var(--pink);margin-bottom:.5rem}
+.modal-title{font-family:var(--mono);font-size:1.15rem;font-weight:600;color:#fff;margin-bottom:1.4rem}
+.field{margin-bottom:1rem}
+.field label{display:block;font-family:var(--mono);font-size:.6rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:.4rem}
+.field label span{color:var(--pink)}
+.field input,.field select,.field textarea{
+  width:100%;background:var(--bg);border:1px solid rgba(255,255,255,.12);
+  border-radius:.35rem;color:var(--fg);padding:.55rem .75rem;
+  font-size:.82rem;font-family:var(--sans);outline:none;transition:border-color .15s;
+  appearance:none;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--pink-bd2)}
+.field textarea{resize:vertical;min-height:80px}
+.field select option{background:var(--card)}
+.field-hint{font-size:.65rem;color:var(--muted2);margin-top:.3rem}
+.modal-submit{
+  width:100%;background:var(--pink);border:none;color:#fff;
+  padding:.75rem;font-family:var(--mono);font-size:.7rem;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;
+  border-radius:.4rem;margin-top:.5rem;transition:background .15s;
+}
+.modal-submit:hover{background:var(--pink2)}
+.modal-cancel{
+  width:100%;background:transparent;border:1px solid var(--border2);
+  color:var(--muted);padding:.6rem;font-family:var(--mono);font-size:.65rem;
+  letter-spacing:1px;text-transform:uppercase;cursor:pointer;
+  border-radius:.4rem;margin-top:.5rem;transition:all .15s;
+}
+.modal-cancel:hover{border-color:var(--muted);color:var(--fg)}
+
+/* ─── FOOTER ─── */
+.site-footer{
+  padding:2rem 5rem;border-top:1px solid rgba(224,1,91,.18);
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:.72rem;color:var(--muted2);
+}
+.site-footer a{color:var(--pink);text-decoration:none}
+.site-footer a:hover{text-decoration:underline}
+
+/* ─── TOAST ─── */
+.toast{
+  position:fixed;bottom:1.5rem;right:1.5rem;
+  background:var(--card);border:1px solid var(--pink-bd);
+  border-radius:.4rem;padding:.7rem 1.1rem;
+  font-family:var(--mono);font-size:.7rem;color:var(--fg);
+  z-index:500;transform:translateY(6px);opacity:0;transition:all .25s;
+  letter-spacing:.4px;
+}
+.toast.show{transform:translateY(0);opacity:1}
+
+@media(max-width:900px){
+  .hero{padding:2rem}
+  .section-wrap{padding:2.5rem 1.5rem}
+  .emp-layout{grid-template-columns:1fr}
+  .emp-sidebar{display:none}
+  .profile-grid{grid-template-columns:1fr}
+  .table-head,.table-row{grid-template-columns:1.5fr 1fr 1.4fr 1fr;font-size:.7rem}
+  .table-head div:nth-child(2),.table-row>div:nth-child(2){display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ NAVBAR ═══════════ -->
+<nav class="navbar">
+  <div class="nav-brand" onclick="goTo('home')">
+    <div class="nav-logo-wrap">
+      <span class="nav-logo-top">San Andreas</span>
+      <span class="nav-logo-bot">National Guard</span>
+    </div>
+  </div>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="goTo('home')">Главная</button>
+    <button class="nav-link" onclick="goTo('departments')">Отделы</button>
+    <button class="nav-link" onclick="goTo('applications')">Заявления</button>
+    <button class="nav-link" onclick="goTo('requests')">Статус заявок</button>
+    <button class="nav-link" onclick="goTo('promotion')">Повышение</button>
+    <button class="nav-link" onclick="goTo('employees')">Для сотрудников</button>
+    <button class="nav-link" onclick="goTo('profile')">Профиль</button>
+  </div>
+  <div class="nav-right">
+    <a class="discord-btn" href="https://discord.gg/YMa6E6Jw" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057.1 18.079.11 18.1.128 18.112a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+      Discord
+    </a>
+    <button class="login-btn" id="loginBtn" onclick="showAuth()">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      Войти
+    </button>
+  </div>
+</nav>
+
+<div class="page-wrap">
+
+<!-- ═══════════ HOME ═══════════ -->
+<section class="screen active" id="s-home">
+  <div class="hero">
+    <div class="hero-tag">Majestic Role Play · Portland</div>
+    <h1 class="hero-h1">San Andreas<br><span>National Guard</span></h1>
+    <p class="hero-sub">Национальная гвардия штата Сан-Андреас. Защита территорий, проведение спецопераций и поддержание порядка на военных объектах.</p>
+    <div class="hero-est">Majestic RP Portland · Фракция SANG</div>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="goTo('applications')">Подать заявление</button>
+      <button class="btn-outline" onclick="goTo('departments')">Все отделы</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="h-stat-num">9</div><div class="h-stat-lbl">Отделов</div></div>
+      <div><div class="h-stat-num">150+</div><div class="h-stat-lbl">Военнослужащих</div></div>
+      <div><div class="h-stat-num">24/7</div><div class="h-stat-lbl">Активность</div></div>
+      <div><div class="h-stat-num">100%</div><div class="h-stat-lbl">Боеготовность</div></div>
+    </div>
+  </div>
+
+  <div class="section-wrap">
+    <span class="section-tag">Наша миссия</span>
+    <h2 class="section-title">О фракции</h2>
+    <p class="section-sub">Национальная гвардия Сан-Андреаса — элитное военное формирование под управлением <strong style="color:#fff">Majestic Empire</strong>. Мы обеспечиваем безопасность военных объектов, проводим спецоперации и поддерживаем порядок на территории штата.<br><br>Наши бойцы проходят многоуровневую подготовку: от базового курса военной подготовки до участия в сложных оперативных заданиях.</p>
+  </div>
+
+  <div class="section-wrap">
+    <span class="section-tag">Высшее командование</span>
+    <h2 class="section-title">Руководство SANG</h2>
+    <div class="leaders-grid">
+      <div class="leader-card">
+        <div class="leader-clear">TOP SECRET // LEVEL 10</div>
+        <div class="leader-lbl">Curator ACC</div>
+        <div class="leader-name">Shonsu Waker</div>
+        <div class="leader-pos">Высший командный комитет</div>
+        <div class="leader-discord">@shonsu</div>
+      </div>
+      <div class="leader-card">
+        <div class="leader-clear">CLASSIFIED // LEVEL 9</div>
+        <div class="leader-lbl">Head ACC</div>
+        <div class="leader-name">Lolix Waker</div>
+        <div class="leader-pos">Командующий составом</div>
+        <div class="leader-discord">@lolix</div>
+      </div>
+      <div class="leader-card">
+        <div class="leader-clear">CLASSIFIED // LEVEL 9</div>
+        <div class="leader-lbl">Head ACC</div>
+        <div class="leader-name">Tim Murdock</div>
+        <div class="leader-pos">Командующий составом</div>
+        <div class="leader-discord">@timmurdock</div>
+      </div>
+      <div class="leader-card">
+        <div class="leader-clear">SECRET // LEVEL 8</div>
+        <div class="leader-lbl">Deputy ACC</div>
+        <div class="leader-name">Killian Capone</div>
+        <div class="leader-pos">Заместитель командования</div>
+        <div class="leader-discord">@killian</div>
+      </div>
+      <div class="leader-card">
+        <div class="leader-clear">SECRET // LEVEL 8</div>
+        <div class="leader-lbl">Deputy ACC</div>
+        <div class="leader-name">Ran Skyborn</div>
+        <div class="leader-pos">Заместитель командования</div>
+        <div class="leader-discord">@ran</div>
+      </div>
+      <div class="leader-card">
+        <div class="leader-clear">SECRET // LEVEL 8</div>
+        <div class="leader-lbl">Deputy ACC</div>
+        <div class="leader-name">Katzumi Skyborn</div>
+        <div class="leader-pos">Заместитель командования</div>
+        <div class="leader-discord">@katzumi</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="site-footer">
+    <span>Majestic RP Portland · <strong style="color:var(--pink)">San Andreas National Guard</strong></span>
+    <a href="https://discord.gg/YMa6E6Jw" target="_blank">discord.gg/YMa6E6Jw</a>
+  </div>
+</section>
+
+<!-- ═══════════ DEPARTMENTS ═══════════ -->
+<section class="screen" id="s-departments">
+  <div class="section-wrap">
+    <span class="section-tag">Подразделения</span>
+    <h1 class="section-title" style="font-size:2rem">Отделы SANG</h1>
+    <p class="section-sub" style="margin-bottom:0">Национальная гвардия состоит из специализированных подразделений, каждое из которых выполняет уникальные задачи по обеспечению безопасности штата.</p>
+    <div class="dept-grid" id="deptGrid"></div>
+  </div>
+</section>
+
+<!-- ═══════════ APPLICATIONS ═══════════ -->
+<section class="screen" id="s-applications">
+  <div class="section-wrap">
+    <span class="section-tag">Портал заявлений</span>
+    <h1 class="section-title" style="font-size:2rem">Заявления</h1>
+    <p style="color:var(--muted);font-size:.85rem;max-width:520px;line-height:1.7;margin-bottom:.5rem">Начните свой путь в Национальной гвардии. Все заявления проходят тщательную проверку командованием.</p>
+
+    <div style="font-family:var(--mono);font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted2);margin-top:1.5rem;margin-bottom:1rem;">— Доступные заявления</div>
+
+    <div class="app-cards-grid">
+      <!-- Вступление -->
+      <div class="app-card">
+        <span class="app-card-badge">Вступление</span>
+        <div class="app-card-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        </div>
+        <div class="app-card-title">Заявка в отдел</div>
+        <div class="app-card-desc">Подайте заявление для вступления в один из отделов Национальной гвардии. Присоединяйтесь к элите вооружённых сил.</div>
+        <div class="app-req-lbl">Требования:</div>
+        <ul class="app-req-list">
+          <li>Активный сотрудник SANG</li>
+          <li>Чистая дисциплинарная история</li>
+          <li>Прохождение базового КМБ</li>
+        </ul>
+        <button class="app-submit-btn" onclick="openForm('dept')">
+          Подать заявление
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <!-- Повышение -->
+      <div class="app-card">
+        <span class="app-card-badge">Повышение</span>
+        <div class="app-card-icon">
+          <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
+        <div class="app-card-title">Отчёт на повышение</div>
+        <div class="app-card-desc">Подайте отчёт о проделанной работе для получения повышения в звании внутри вашего отдела.</div>
+        <div class="app-req-lbl">Требования:</div>
+        <ul class="app-req-list">
+          <li>Набрать необходимое количество баллов</li>
+          <li>Доказательства работы (скриншоты)</li>
+          <li>Выполнение требований отдела</li>
+        </ul>
+        <button class="app-submit-btn" onclick="openForm('promo')">
+          Подать отчёт
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <!-- Увольнение -->
+      <div class="app-card">
+        <span class="app-card-badge">Увольнение</span>
+        <div class="app-card-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </div>
+        <div class="app-card-title">Заявление на увольнение</div>
+        <div class="app-card-desc">Для сотрудников, желающих покинуть отдел или фракцию. Укажите причину и предоставьте необходимые документы.</div>
+        <div class="app-req-lbl">Требования:</div>
+        <ul class="app-req-list">
+          <li>Указать причину увольнения</li>
+          <li>Личное дело и инвентарь</li>
+          <li>Уведомление руководства отдела</li>
+        </ul>
+        <button class="app-submit-btn" onclick="openForm('resign')">
+          Подать заявление
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="app-info-box">
+      <div class="app-info-lbl">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Важная информация
+      </div>
+      <ul class="app-req-list" style="margin-bottom:0">
+        <li>Предоставление ложной информации приведёт к отклонению заявления</li>
+        <li>Все заявления проходят проверку командованием</li>
+        <li>Результаты рассмотрения отправляются в Discord</li>
+        <li>Повторная подача возможна после решения по текущей заявке</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ REQUESTS ═══════════ -->
+<section class="screen" id="s-requests">
+  <div class="section-wrap">
+    <span class="section-tag">Статус рассмотрения</span>
+    <h1 class="section-title" style="font-size:2rem">Заявки в отделы</h1>
+    <div class="req-counts">
+      <div class="req-count-box"><div class="rc-n pending" id="cnt-p">3</div><div class="rc-l">На рассмотрении</div></div>
+      <div class="req-count-box"><div class="rc-n approved" id="cnt-a">4</div><div class="rc-l">Одобрено</div></div>
+      <div class="req-count-box"><div class="rc-n rejected" id="cnt-r">1</div><div class="rc-l">Отклонено</div></div>
+    </div>
+    <div class="filter-row">
+      <button class="f-pill on" onclick="filterReq('all',this)">Все</button>
+      <button class="f-pill" onclick="filterReq('pending',this)">На рассмотрении</button>
+      <button class="f-pill" onclick="filterReq('approved',this)">Одобрено</button>
+      <button class="f-pill" onclick="filterReq('rejected',this)">Отклонено</button>
+    </div>
+    <div class="table-wrap">
+      <div class="table-head">
+        <div>Имя / ID</div><div>Отдел</div><div>Дата</div><div>Статус</div><div>Действия</div>
+      </div>
+      <div id="reqList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PROMOTION ═══════════ -->
+<section class="screen" id="s-promotion">
+  <div class="section-wrap">
+    <span class="section-tag">Отчётность</span>
+    <h1 class="section-title" style="font-size:2rem">Отчёты на повышение</h1>
+    <div class="req-counts" style="max-width:480px">
+      <div class="req-count-box"><div class="rc-n pending">5</div><div class="rc-l">На проверке</div></div>
+      <div class="req-count-box"><div class="rc-n approved">12</div><div class="rc-l">Одобрено</div></div>
+      <div class="req-count-box"><div class="rc-n rejected">2</div><div class="rc-l">Отклонено</div></div>
+    </div>
+    <div class="filter-row">
+      <button class="f-pill on" onclick="filterPromo('all',this)">Все</button>
+      <button class="f-pill" onclick="filterPromo('pending',this)">На проверке</button>
+      <button class="f-pill" onclick="filterPromo('approved',this)">Одобрено</button>
+      <button class="f-pill" onclick="filterPromo('rejected',this)">Отклонено</button>
+    </div>
+    <div class="table-wrap" style="margin-bottom:2.5rem">
+      <div class="table-head">
+        <div>Боец / ID</div><div>Отдел</div><div>Баллы</div><div>Статус</div><div>Действия</div>
+      </div>
+      <div id="promoList"></div>
+    </div>
+
+    <div style="font-family:var(--mono);font-size:.6rem;letter-spacing:2px;color:var(--pink);text-transform:uppercase;margin-bottom:1rem">— Подать отчёт на повышение</div>
+    <div style="background:var(--pink-bg);border:1px solid var(--pink-bd);border-radius:.4rem;padding:.75rem 1rem;max-width:560px;font-family:var(--mono);font-size:.7rem;color:var(--pink);margin-bottom:1.5rem">
+      Повышение с 4 на 5 ранг · Необходимо набрать 100 баллов
+    </div>
+    <div style="max-width:560px;display:grid;gap:.9rem">
+      <div class="field"><label>Никнейм <span>*</span></label><input type="text" placeholder="Ваш никнейм в игре"></div>
+      <div class="field"><label>ID персонажа <span>*</span></label><input type="text" placeholder="Ваш Static ID"></div>
+      <div class="field"><label>Отдел <span>*</span></label>
+        <select><option value="">Выберите отдел</option><option>MA — Military Academy</option><option>MP — Military Police</option><option>MMS — Medical Service</option><option>ACC — Army Command Committee</option><option>SOG — Special Operation Group</option><option>MID — Military Intelligence</option><option>FSU — Fort Security Unit</option><option>ICD — Internal Control</option><option>Delta Force — Aviation</option></select>
+      </div>
+      <div class="field"><label>Количество баллов <span>*</span></label><input type="number" placeholder="Введите баллы"></div>
+      <div class="field"><label>Доказательства работы <span>*</span></label><input type="text" placeholder="Ссылка на postimages / yapx"><div class="field-hint">Скриншоты проделанной работы — postimages или yapx</div></div>
+      <div class="field"><label>Доп. работа по таскам</label><input type="text" placeholder="Скриншот с канала achievements (если есть)"><div class="field-hint">При наличии — количество баллов будет увеличено</div></div>
+      <button class="modal-submit" onclick="toast('Отчёт отправлен на проверку')">Отправить отчёт</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ EMPLOYEES ═══════════ -->
+<section class="screen" id="s-employees">
+  <div class="emp-layout">
+    <aside class="emp-sidebar">
+      <div class="emp-sidebar-search">
+        <input class="sidebar-search-input" type="text" placeholder="🔍 Поиск по странице...">
+      </div>
+      <button class="sidebar-item active" onclick="empNav('base',this)">
+        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Законодательная база
+        <span class="sidebar-dot"></span>
+      </button>
+      <button class="sidebar-item" onclick="empNav('charter',this)">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Устав SANG
+      </button>
+      <button class="sidebar-item" onclick="empNav('zones',this)">
+        <svg viewBox="0 0 24 24"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+        Закрытые территории
+      </button>
+      <button class="sidebar-item" onclick="empNav('rules',this)">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        Правила проекта
+      </button>
+      <button class="sidebar-item" onclick="empNav('links',this)">
+        <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        Полезные ссылки
+      </button>
+      <button class="sidebar-item" onclick="empNav('faq',this)">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        FAQ
+      </button>
+    </aside>
+    <div class="emp-content">
+      <!-- BASE -->
+      <div id="emp-base">
+        <div class="emp-header">
+          <span class="emp-restricted">RESTRICTED ACCESS</span>
+          <h1 class="emp-h1">Для сотрудников SANG</h1>
+          <p class="emp-sub">Регламенты, уставы, правила и справочная информация. Быстрый доступ ко всем внутренним документам фракции.</p>
+          <button class="emp-open-btn">
+            <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            Открыть устав
+          </button>
+        </div>
+        <div class="emp-stat-row">
+          <div class="emp-stat-card"><div class="emp-stat-lbl">Разделов</div><div class="emp-stat-n">6</div></div>
+          <div class="emp-stat-card"><div class="emp-stat-lbl">Документов</div><div class="emp-stat-n">14</div></div>
+        </div>
+        <div style="font-size:.6rem;font-family:var(--mono);letter-spacing:2px;text-transform:uppercase;color:var(--muted2);margin-bottom:1rem">
+          <svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:var(--muted2);stroke-width:1.5;fill:none;display:inline-block;vertical-align:middle;margin-right:4px"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Законодательная база
+        </div>
+        <p style="font-size:.78rem;color:var(--muted);margin-bottom:1.2rem">Основные регламенты и документы Национальной гвардии</p>
+        <div class="emp-doc-grid">
+          <div class="emp-doc-card">
+            <div class="emp-doc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+            <div class="emp-doc-title">Устав SANG</div>
+            <div class="emp-doc-desc">Основной документ фракции, определяющий правила, обязанности и иерархию.</div>
+            <button class="emp-doc-btn">Открыть</button>
+          </div>
+          <div class="emp-doc-card">
+            <div class="emp-doc-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+            <div class="emp-doc-title">КМБ — Курс молодого бойца</div>
+            <div class="emp-doc-desc">Программа базовой подготовки новобранцев перед вступлением в отдел.</div>
+            <button class="emp-doc-btn">Открыть</button>
+          </div>
+          <div class="emp-doc-card">
+            <div class="emp-doc-icon"><svg viewBox="0 0 24 24"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div class="emp-doc-title">Закрытые территории</div>
+            <div class="emp-doc-desc">Перечень военных объектов и зон ограниченного доступа на территории штата.</div>
+            <button class="emp-doc-btn">Открыть</button>
+          </div>
+          <div class="emp-doc-card">
+            <div class="emp-doc-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+            <div class="emp-doc-title">Правила проекта</div>
+            <div class="emp-doc-desc">Правила RP и серверные нормы, которые необходимо соблюдать всем сотрудникам.</div>
+            <button class="emp-doc-btn">Открыть</button>
+          </div>
+          <div class="emp-doc-card">
+            <div class="emp-doc-icon"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+            <div class="emp-doc-title">Полезные ссылки</div>
+            <div class="emp-doc-desc">Discord сервер, каналы фракции, формы и другие важные ресурсы.</div>
+            <button class="emp-doc-btn">Открыть</button>
+          </div>
+          <div class="emp-doc-card">
+            <div class="emp-doc-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+            <div class="emp-doc-title">FAQ</div>
+            <div class="emp-doc-desc">Ответы на часто задаваемые вопросы по работе фракции и отделов.</div>
+            <button class="emp-doc-btn">Открыть</button>
+          </div>
+        </div>
+      </div>
+      <!-- other emp sections (hidden) -->
+      <div id="emp-charter" style="display:none">
+        <span class="emp-restricted">CLASSIFIED</span>
+        <h2 class="emp-h1">Устав SANG</h2>
+        <p class="emp-sub">Основной документ фракции. Скоро будет добавлен. Если нужен текст — напиши, добавим.</p>
+      </div>
+      <div id="emp-zones" style="display:none">
+        <span class="emp-restricted">RESTRICTED</span>
+        <h2 class="emp-h1">Закрытые территории</h2>
+        <p class="emp-sub">Перечень военных объектов ограниченного доступа. Скоро будет добавлен.</p>
+      </div>
+      <div id="emp-rules" style="display:none">
+        <span class="emp-restricted">PUBLIC</span>
+        <h2 class="emp-h1">Правила проекта</h2>
+        <p class="emp-sub">Серверные правила и нормы RP. Скоро будет добавлен текст.</p>
+      </div>
+      <div id="emp-links" style="display:none">
+        <h2 class="emp-h1">Полезные ссылки</h2>
+        <div style="display:flex;flex-direction:column;gap:.7rem;max-width:400px;margin-top:1rem">
+          <a href="https://discord.gg/YMa6E6Jw" target="_blank" style="color:var(--pink);font-size:.85rem;display:flex;align-items:center;gap:.5rem;text-decoration:none;background:var(--card);border:1px solid var(--border2);padding:.7rem 1rem;border-radius:.4rem;">
+            <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:var(--pink);flex-shrink:0"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057.1 18.079.11 18.1.128 18.112a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+            Discord сервера SANG
+          </a>
+        </div>
+      </div>
+      <div id="emp-faq" style="display:none">
+        <h2 class="emp-h1">FAQ</h2>
+        <p class="emp-sub">Часто задаваемые вопросы. Текст скоро будет добавлен.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PROFILE ═══════════ -->
+<section class="screen" id="s-profile">
+  <div class="section-wrap">
+    <span class="section-tag">Личный кабинет</span>
+    <h1 class="section-title" style="font-size:2rem;margin-bottom:2rem">Профиль</h1>
+    <div class="profile-locked" id="profileLocked">
+      <div class="lock-box">
+        <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <h2>Требуется авторизация</h2>
+      <p>Войдите через Discord для просмотра личного профиля, истории повышений и данных склада.</p>
+      <button class="btn-primary" style="margin-top:.5rem" onclick="showAuth()">Войти через Discord</button>
+    </div>
+    <div id="profileContent" style="display:none">
+      <div class="profile-grid">
+        <div class="profile-left">
+          <div class="profile-avatar">JS</div>
+          <div class="profile-name">Jake Skyborn</div>
+          <div class="profile-uid">#94979</div>
+          <div class="profile-rank-pill">Instructor MP</div>
+          <div class="profile-meta">
+            <div class="pm-row"><span class="pm-k">Отдел</span><span class="pm-v">Military Police</span></div>
+            <div class="pm-row"><span class="pm-k">Ранг</span><span class="pm-v">Instructor</span></div>
+            <div class="pm-row"><span class="pm-k">В сети</span><span class="pm-v">2ч 14мин</span></div>
+            <div class="pm-row"><span class="pm-k">Предупреждений</span><span class="pm-v ok">0 / 3</span></div>
+            <div class="pm-row"><span class="pm-k">Discord</span><span class="pm-v" style="color:#5865f2">@jakeskyborn</span></div>
+          </div>
+        </div>
+        <div class="profile-right">
+          <div class="pr-section">
+            <div class="pr-section-title">История повышений</div>
+            <div class="history-row"><div class="hist-icon">↑</div><div style="flex:1"><div class="hist-title">Повышен до Instructor MP</div><div class="hist-date">15.04.2026</div></div><span class="status-pill sp-approved"><span class="sp-dot"></span>Одобрено</span></div>
+            <div class="history-row"><div class="hist-icon">→</div><div style="flex:1"><div class="hist-title">Перевод в отдел MP</div><div class="hist-date">02.03.2026</div></div><span class="status-pill sp-approved"><span class="sp-dot"></span>Одобрено</span></div>
+          </div>
+          <div class="pr-section">
+            <div class="pr-section-title">Склад · Последнее взятое</div>
+            <div class="inv-row"><div class="inv-icon">🔫</div><div><div class="inv-name">Pistol Mk II</div><div class="inv-date">30.04.2026</div></div></div>
+            <div class="inv-row"><div class="inv-icon">🦺</div><div><div class="inv-name">Body Armor</div><div class="inv-date">28.04.2026</div></div></div>
+            <div class="inv-row"><div class="inv-icon">🚗</div><div><div class="inv-name">Police Cruiser</div><div class="inv-date">27.04.2026</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /page-wrap -->
+
+<!-- ═══════════ FORM MODAL ═══════════ -->
+<div class="overlay" id="formOverlay" onclick="if(event.target===this)closeForm()">
+  <div class="modal" id="formPanel"></div>
+</div>
+
+<!-- ═══════════ AUTH MODAL ═══════════ -->
+<div class="overlay" id="authOverlay" onclick="if(event.target===this)closeAuth()">
+  <div class="modal" style="max-width:380px">
+    <div class="modal-lbl">Авторизация</div>
+    <div class="modal-title">Войти через Discord</div>
+    <p style="font-size:.8rem;color:var(--muted);line-height:1.7;margin-bottom:1.5rem">Войдите через Discord для доступа к личному профилю, отслеживания заявок и просмотра истории активности.</p>
+    <button class="modal-submit" style="background:#5865f2;display:flex;align-items:center;justify-content:center;gap:.6rem" onclick="doLogin()">
+      <svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:#fff"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057.1 18.079.11 18.1.128 18.112a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+      Продолжить с Discord
+    </button>
+    <button class="modal-cancel" onclick="closeAuth()">Отмена</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── DATA ───
+const DEPTS = {
+  ma:{abbr:'MA',full:'Military Academy',sub:'Академия · Набор и обучение',
+    desc:'Military Academy — ключевой отдел. Основная задача — проведение наборов, помощь новобранцам, сопровождение на начальном этапе службы и поддержание стабильной активности внутри SANG.',
+    tasks:['Проведение наборов и принятие людей в организацию','Отправка государственных волн для привлечения бойцов','Проверка отчётов на повышение','Принятие присяги у сотрудников','Помощь новобранцам в адаптации'],
+    req:'Активный сотрудник SANG, прохождение КМБ',
+    m:{a:'15+',o:'200+',r:'95%'},
+    staff:[
+      {rank:'Curator',members:[{n:'Alan Skyborn',id:'4596'}]},
+      {rank:'Head',members:[{n:'Eva Skyborn',id:'63748'}]},
+      {rank:'Deputy Head',members:[{n:'Artik Skyborn',id:'45582'},{n:'Ronnie Waker',id:'17558'},{n:'Bell Waker',id:'77016'}]},
+      {rank:'Instructor',members:[{n:'Mattia Skyborn',id:'148849'},{n:'Nero Skyborn',id:'102125'},{n:'Shadow Gucci',id:'139039'},{n:'Robert Skyborn',id:'163525'},{n:'Nick Wakers',id:'166717'}]},
+      {rank:'Main MA',members:[{n:'Neil Kato',id:'164105'}]}
+    ]},
+  mp:{abbr:'MP',full:'Military Police',sub:'Полиция · Порядок и дисциплина',
+    desc:'MP — внутренние дела SANG: задержания нарушителей, патрули и контроль военной дисциплины. Из всех отделов MP имеет право проводить задержания.',
+    tasks:['Задержания и конвоирование подозреваемых','Регулярные патрули и контрольные мероприятия','Контроль и охрана военных объектов','Расследование нарушений дисциплины'],
+    req:'Прохождение КМБ, отсутствие предупреждений',
+    m:{a:'20+',o:'180+',r:'92%'},
+    staff:[
+      {rank:'Curator',members:[{n:'Edward Waker',id:'84910'}]},
+      {rank:'Head',members:[{n:'Filka Waker',id:'132106'}]},
+      {rank:'Deputy Head',members:[{n:'Shamaich Voevoda',id:'169828'},{n:'Asato Iwasaki',id:'166918'},{n:'Nikitka Skrijalin',id:'145102'}]},
+      {rank:'Instructor',members:[{n:'Kits Skyborn',id:'162182'},{n:'Krikun Waker',id:'109641'},{n:'Tima Skyborn',id:'39830'},{n:'Mikhail Escobar',id:'160341',st:'leave'},{n:'Jake Skyborn',id:'94979'},{n:'Omeza Hara',id:'167753'}]}
+    ]},
+  mms:{abbr:'MMS',full:'Military Medical Service',sub:'Медицина · Здоровье состава',
+    desc:'Военно-медицинская служба — элитное звено в обеспечении боеспособности. Медицинское обеспечение, полевые учения, поддержание здоровья личного состава в любых условиях.',
+    tasks:['Лечебно-профилактические мероприятия','Контроль медицинских документов','Полевые учения по тактической медицине','Оперативное реагирование на вызовы','Организация мероприятий и учений'],
+    req:'Желание помогать, ответственность',
+    m:{a:'25+',o:'150+',r:'98%'},
+    staff:[
+      {rank:'Curator',members:[{n:'Vadum Skyborn',id:'4728'}]},
+      {rank:'Head',members:[{n:'Mona Skyborn',id:'24363'}]},
+      {rank:'Deputy Head',members:[{n:'Loki Skyborn',id:'2879'},{n:'Вакантно',id:'',st:'vacant'}]},
+      {rank:'Instructor',members:[{n:'Mag Majestic',id:'167818'},{n:'Alfredo Skyborn',id:'141623'},{n:'Aleksander Sky..',id:'153008'}]},
+      {rank:'MMS',members:[{n:'Katai Skyborn',id:'67988'},{n:'Aver Skyborn',id:'109680'},{n:'Ellie Skyborn',id:'108711'},{n:'Kirill Skyborn',id:'9686'},{n:'Kalhan Skyborn',id:'65114'},{n:'Vsevolod Mausov',id:'145962'},{n:'Satoru Skyborn',id:'9423'},{n:'Johann Chad',id:'105333'},{n:'Jeck Rolls',id:'12685'},{n:'Ksenia Skyborn',id:'37138'},{n:'Morry Skyborn',id:'28152'},{n:'Kacyka Allegri',id:'17718'},{n:'Meguro Skyborn',id:'88729'},{n:'Dimon Clonnex',id:'65717'},{n:'Schnuffel Capone',id:'138318'},{n:'Alex Arklight',id:'62947'},{n:'Jack Martinez',id:'163716'},{n:'Timson Majestic',id:'167817'},{n:'Evgeny Ivanov',id:'38962'},{n:'Anasteisha Waker',id:'73'}]}
+    ]},
+  acc:{abbr:'ACC',full:'Army Command Committee',sub:'Командование · Стратегия',
+    desc:'Высший командный орган SANG. Стратегическое управление, принятие ключевых решений и контроль деятельности всех подразделений.',
+    tasks:['Стратегическое управление всеми подразделениями','Разработка стратегии развития SANG','Кадровые назначения и повышения','Контроль соблюдения устава','Планирование операций и мероприятий'],
+    req:'Высший уровень допуска, опыт командования',
+    m:{a:'15+',o:'500+',r:'100%'},
+    staff:[
+      {rank:'Curator',members:[{n:'Shonsu Waker',id:'13558'}]},
+      {rank:'Head',members:[{n:'Lolix Waker',id:'153207'},{n:'Tim Murdock',id:'88872'}]},
+      {rank:'Deputy Head',members:[{n:'Killian Capone',id:'147712'},{n:'Ran Skyborn',id:'145740'},{n:'Katzumi Skyborn',id:'147956'},{n:'Narciss Ice',id:'150925',st:'leave'}]},
+      {rank:'Instructor',members:[{n:'Adrian Kinadsu',id:'147061'},{n:'Riff Kinadsu',id:'150163'},{n:'Evgen Wakerz',id:'73300'},{n:'Levi Waker',id:'139303'},{n:'Mustang Capone',id:'163559'},{n:'Kiwa Olders',id:'158280'},{n:'Matt Skyborn',id:'166207'},{n:'Lea Nord',id:'162388'},{n:'Artem Skyborn',id:'175526',st:'leave'}]}
+    ]},
+  sog:{abbr:'SOG',full:'Special Operation Group',sub:'Спецоперации · Охрана острова',
+    desc:'SOG — подразделение для обеспечения безопасности острова. Периметральная охрана, контроль акватории и предотвращение любых угроз.',
+    tasks:['Участие при нападениях и захватах','Патрулирование периметра острова','Логистическая поддержка острова','Выполнение особых поручений командования','Регулярные тренировки по тактике'],
+    req:'Опыт работы в силовых структурах',
+    m:{a:'18+',o:'250+',r:'97%'},
+    staff:[
+      {rank:'Curator',members:[{n:'Edgar Wakerz',id:'101362'}]},
+      {rank:'Head',members:[{n:'Shiz Wakerz',id:'48642'},{n:'Maxim Wakerjan',id:'69824'}]},
+      {rank:'Deputy Head',members:[{n:'Dino Wakerz',id:'120945'},{n:'Dashka Wildsex',id:'147985'},{n:'Max Wakerenko',id:'151704'}]},
+      {rank:'Instructor',members:[{n:'Staff Wakerz',id:'164971'},{n:'Bogdan Rave',id:'165936'},{n:'Karat Rave',id:'165736'},{n:'Toshaa Waker',id:'166727'},{n:'Maksim Waker',id:'141755'}]}
+    ]},
+  mid:{abbr:'MID',full:'Military Intelligence',sub:'Разведка · Информационная безопасность',
+    desc:'Военная разведка. Сбор информации, контрразведывательная деятельность и информационная безопасность фракции.',
+    tasks:['Сбор и анализ разведывательных данных','Контрразведывательная деятельность','Информационная безопасность SANG','Специальные поручения командования'],
+    req:'Высший уровень допуска, опыт работы в спецслужбах',
+    m:{a:'12+',o:'300+',r:'89%'},
+    staff:[
+      {rank:'Curator',members:[{n:'Alex Capone',id:'19531'}]},
+      {rank:'Head',members:[{n:'Arbishka C',id:'106114'}]},
+      {rank:'Deputy Head',members:[{n:'Ilua Capone',id:'117018'}]},
+      {rank:'Instructor',members:[{n:'Alan Capone',id:'64671'},{n:'Zeus Capone',id:'80207'},{n:'Thor Capone',id:'83177'},{n:'Leon Capone',id:'113972'},{n:'Kirilll Capone',id:'107737'},{n:'Antonin',id:'91002'}]}
+    ]},
+  fsu:{abbr:'FSU',full:'Fort Security Unit',sub:'Охрана · Фортификации',
+    desc:'Охрана укреплённых объектов — фортов, баз и складов. Безопасность периметра, контроль доступа и патрулирование.',
+    tasks:['Охрана фортов, баз и складов','Несение караульной службы','Контроль входа и выхода','Реагирование на тревоги','Сопровождение грузов'],
+    req:'Дисциплинированность, внимательность',
+    m:{a:'10+',o:'400+',r:'99%'},
+    staff:[
+      {rank:'Curator',members:[{n:'Rin Waker',id:'15361'}]},
+      {rank:'Head',members:[{n:'Sqwoz Skyborn',id:'105485'}]},
+      {rank:'Deputy Head',members:[{n:'Narfara Skyborn',id:'13522'},{n:'Scally Skyborns',id:'141263'},{n:'Вакантно',id:'',st:'vacant'}]},
+      {rank:'Instructor',members:[{n:'Marat Extra',id:'96522'},{n:'Ruper Extra',id:'135246'},{n:'Вакантно',id:'',st:'vacant'},{n:'Вакантно',id:'',st:'vacant'}]}
+    ]},
+  icd:{abbr:'ICD',full:'Internal Control Division',sub:'Внутренний контроль',
+    desc:'Внутренний контроль фракции. Рассмотрение жалоб, урегулирование конфликтов и контроль соблюдения внутренних норм.',
+    tasks:['Рассмотрение жалоб на сотрудников','Урегулирование внутренних конфликтов','Контроль соблюдения норм','Расследования по спорным вопросам'],
+    req:'Объективность, опыт в разрешении конфликтов',
+    m:{a:'10+',o:'120+',r:'94%'},
+    staff:[
+      {rank:'Curator',members:[{n:'Kate Gucci',id:'9650'}]},
+      {rank:'Assistant',members:[{n:'Anthony Skyborn',id:'8535'}]},
+      {rank:'Head',members:[{n:'Angie Skyborn',id:'15660'}]},
+      {rank:'Deputy Head',members:[{n:'Lan Skyborn',id:'1794'},{n:'Dante Skyborn',id:'7320'},{n:'Scott Skyborn',id:'96073'},{n:'Dani Skyborn',id:'5226'}]},
+      {rank:'Instructor',members:[{n:'Harakiri Sky',id:'68089'},{n:'Teddy Skyborn',id:'73756'},{n:'Antosha Skyborn',id:'143114'},{n:'Andrey Sky',id:'149539'},{n:'Derek Sky',id:'165239'}]}
+    ]},
+  df:{abbr:'DF',full:'Delta Force Aviation',sub:'Авиация · Воздушное пространство',
+    desc:'Авиационное подразделение. Безопасность воздушного пространства, авиаоперации, аттестация лётного состава.',
+    tasks:['Контроль воздушного пространства','Воздушная разведка при операциях','Транспортировка с авианосца на Форт-Занкудо','Патрулирование штата с воздуха','Экзамены на лётную лицензию'],
+    req:'Лётная лицензия, опыт авиаопераций',
+    m:{a:'8+',o:'310+',r:'96%'},
+    staff:[]}
+};
+
+// ─── BUILD DEPT CARDS ───
+function buildDepts(){
+  const g=document.getElementById('deptGrid');
+  if(!g)return;
+  g.innerHTML='';
+  Object.entries(DEPTS).forEach(([key,d])=>{
+    const card=document.createElement('div');
+    card.className='dept-card';
+
+    // staff HTML
+    let staffHTML='';
+    if(d.staff && d.staff.length){
+      staffHTML=d.staff.map(s=>`
+        <div class="acc-staff-group">
+          <div class="acc-rank">${s.rank}</div>
+          ${s.members.map(m=>{
+            let st=m.st==='vacant'
+              ?`<span class="acc-member-status st-vacant">Вакантно</span>`
+              :m.st==='leave'
+              ?`<span class="acc-member-status st-leave">В отпуске</span>`
+              :`<span class="acc-member-status st-active">Активен</span>`;
+            let nm=m.st==='vacant'
+              ?`<span style="color:var(--muted2);font-style:italic">Вакантно</span>`
+              :`<span>${m.n}</span>`;
+            return `<div class="acc-member">${nm}<span style="display:flex;align-items:center;gap:.4rem">${m.id?`<span class="acc-member-id">#${m.id}</span>`:''}${st}</span></div>`;
+          }).join('')}
+        </div>`).join('');
+    } else {
+      staffHTML='<div style="color:var(--muted2);font-size:.75rem;padding:.5rem 0">Состав обновляется</div>';
+    }
+
+    card.innerHTML=`
+      <div class="dept-card-top">
+        <span class="dept-abbr-pill">${d.abbr}</span>
+        <div class="dept-shield">
+          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="1.5" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+      </div>
+      <div class="dept-card-name">${d.full}</div>
+      <div class="dept-card-sub">${d.sub}</div>
+      <div class="dept-card-desc">${d.desc.substring(0,130)}…</div>
+      <div class="dept-stats-row">
+        <div class="dept-stat-box"><div class="dept-stat-n">${d.m.a}</div><div class="dept-stat-l">Бойцов</div></div>
+        <div class="dept-stat-box"><div class="dept-stat-n">${d.m.o}</div><div class="dept-stat-l">Операций</div></div>
+        <div class="dept-stat-box"><div class="dept-stat-n">${d.m.r}</div><div class="dept-stat-l">Успех</div></div>
+      </div>
+      <div class="dept-accordion">
+        <div class="dept-acc-head" onclick="toggleAcc(this)">
+          Подробная информация
+          <svg class="dept-acc-arrow" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="dept-acc-body">
+          <div class="acc-section-lbl">Обязанности</div>
+          ${d.tasks.map(t=>`<div class="acc-task">${t}</div>`).join('')}
+          <div class="acc-section-lbl">Требования</div>
+          <div style="font-size:.75rem;color:var(--muted);line-height:1.6">${d.req}</div>
+          <div class="acc-section-lbl" style="margin-top:1rem">Состав отдела</div>
+          ${staffHTML}
+        </div>
+      </div>
+      <button class="dept-apply-btn" onclick="openForm('dept')">
+        Подать заявку
+        <svg viewBox="0 0 24 24" width="14" height="14" stroke="#fff" stroke-width="2" fill="none"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>`;
+    g.appendChild(card);
+  });
+}
+
+function toggleAcc(head){
+  const body=head.nextElementSibling;
+  const arrow=head.querySelector('.dept-acc-arrow');
+  const isOpen=body.classList.contains('open');
+  body.classList.toggle('open',!isOpen);
+  arrow.style.transform=isOpen?'':'rotate(180deg)';
+}
+
+// ─── REQUESTS ───
+let reqs=[
+  {id:1,name:'Ivan Petrov',uid:'172341',dept:'SOG',date:'02.05.2026',st:'pending'},
+  {id:2,name:'Marina Kovaleva',uid:'168902',dept:'MMS',date:'01.05.2026',st:'pending'},
+  {id:3,name:'Sergei Novak',uid:'175100',dept:'MA',date:'30.04.2026',st:'pending'},
+  {id:4,name:'Alexei Voronov',uid:'155441',dept:'MP',date:'29.04.2026',st:'approved'},
+  {id:5,name:'Olga Nesterova',uid:'161109',dept:'MID',date:'26.04.2026',st:'approved'},
+  {id:6,name:'Dmitri Smirnov',uid:'144210',dept:'ACC',date:'27.04.2026',st:'rejected'},
+];
+let promos=[
+  {id:1,name:'Katai Skyborn',uid:'67988',dept:'MMS',pts:87,st:'pending'},
+  {id:2,name:'Neil Kato',uid:'164105',dept:'MA',pts:100,st:'approved'},
+  {id:3,name:'Bogdan Rave',uid:'165936',dept:'SOG',pts:43,st:'rejected'},
+  {id:4,name:'Ellie Skyborn',uid:'108711',dept:'MMS',pts:95,st:'pending'},
+];
+
+function stPill(st){
+  const map={pending:['sp-pending','Рассмотрение'],approved:['sp-approved','Одобрено'],rejected:['sp-rejected','Отклонено']};
+  const [cls,txt]=map[st]||['sp-pending','—'];
+  return `<span class="status-pill ${cls}"><span class="sp-dot"></span>${txt}</span>`;
+}
+
+function renderReqs(filter='all'){
+  const filtered=filter==='all'?reqs:reqs.filter(r=>r.st===filter);
+  const html=filtered.map(r=>`
+    <div class="table-row" data-id="${r.id}" data-st="${r.st}">
+      <div><div class="t-name">${r.name}</div><div class="t-id">#${r.uid}</div></div>
+      <div><span class="t-dept-tag">${r.dept}</span></div>
+      <div class="t-id" style="align-self:center">${r.date}</div>
+      <div>${stPill(r.st)}</div>
+      <div class="act-btns">
+        ${r.st==='pending'?`<button class="act-btn act-approve" onclick="actReq(${r.id},'approved')">✓</button><button class="act-btn act-reject" onclick="actReq(${r.id},'rejected')">✗</button>`:''}
+      </div>
+    </div>`).join('');
+  document.getElementById('reqList').innerHTML=html||'<div style="padding:1.5rem;text-align:center;color:var(--muted2);font-size:.8rem">Нет заявок</div>';
+}
+
+function renderPromos(filter='all'){
+  const filtered=filter==='all'?promos:promos.filter(p=>p.st===filter);
+  const html=filtered.map(p=>`
+    <div class="table-row" data-ps="${p.st}">
+      <div><div class="t-name">${p.name}</div><div class="t-id">#${p.uid}</div></div>
+      <div><span class="t-dept-tag">${p.dept}</span></div>
+      <div class="t-id" style="align-self:center;color:${p.st==='approved'?'var(--green)':p.st==='rejected'?'var(--red2)':'var(--fg)'}">${p.pts}</div>
+      <div>${stPill(p.st)}</div>
+      <div class="act-btns">
+        ${p.st==='pending'?`<button class="act-btn act-approve" onclick="actPromo(${p.id},'approved')">✓</button><button class="act-btn act-reject" onclick="actPromo(${p.id},'rejected')">✗</button>`:''}
+      </div>
+    </div>`).join('');
+  document.getElementById('promoList').innerHTML=html||'<div style="padding:1.5rem;text-align:center;color:var(--muted2);font-size:.8rem">Нет отчётов</div>';
+}
+
+function actReq(id,st){
+  reqs=reqs.map(r=>r.id===id?{...r,st}:r);
+  renderReqs();
+  toast(st==='approved'?'Заявка одобрена':'Заявка отклонена');
+}
+
+function actPromo(id,st){
+  promos=promos.map(p=>p.id===id?{...p,st}:p);
+  renderPromos();
+  toast(st==='approved'?'Повышение одобрено':'Повышение отклонено');
+}
+
+function filterReq(f,btn){
+  document.querySelectorAll('#s-requests .f-pill').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');renderReqs(f);
+}
+function filterPromo(f,btn){
+  document.querySelectorAll('#s-promotion .f-pill').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');renderPromos(f);
+}
+
+// ─── FORMS ───
+const FORMS={
+  dept:{lbl:'Заявка в отдел',title:'Вступление в отдел',fields:[
+    {t:'select',lbl:'Отдел',req:true,opts:['MA — Military Academy','MP — Military Police','MMS — Medical Service','ACC — Army Command Committee','SOG — Special Operation Group','MID — Military Intelligence','FSU — Fort Security Unit','ICD — Internal Control','Delta Force — Aviation']},
+    {t:'text',lbl:'Никнейм',req:true,ph:'Ваш никнейм в игре'},
+    {t:'text',lbl:'Static ID',req:true,ph:'Ваш ID'},
+    {t:'text',lbl:'Текущий ранг',req:true,ph:'Ваш ранг'},
+    {t:'textarea',lbl:'Почему хотите в этот отдел?',req:true,ph:'Расскажите о себе...'},
+    {t:'text',lbl:'Личное дело (ссылка)',req:true,ph:'Ссылка'},
+    {t:'text',lbl:'Инвентарь (ссылка)',req:true,ph:'Ссылка на скриншот'},
+  ]},
+  promo:{lbl:'Повышение',title:'Отчёт на повышение',fields:[
+    {t:'text',lbl:'Никнейм',req:true,ph:'Ваш никнейм в игре'},
+    {t:'text',lbl:'Static ID',req:true,ph:'Ваш ID'},
+    {t:'select',lbl:'Отдел',req:true,opts:['MA','MP','MMS','ACC','SOG','MID','FSU','ICD','Delta Force']},
+    {t:'number',lbl:'Количество баллов',req:true,ph:'Введите баллы'},
+    {t:'text',lbl:'Доказательства (ссылка)',req:true,ph:'postimages / yapx',hint:'Скриншоты проделанной работы'},
+    {t:'text',lbl:'Доп. работа по таскам',req:false,ph:'Скриншот с канала achievements (если есть)'},
+  ]},
+  resign:{lbl:'Увольнение',title:'Заявление на увольнение',fields:[
+    {t:'select',lbl:'Отдел',req:true,opts:['MA','MP','MMS','ACC','SOG','MID','FSU','ICD','Delta Force']},
+    {t:'text',lbl:'Ранг',req:true,ph:'Ваш ранг'},
+    {t:'textarea',lbl:'Причина увольнения',req:true,ph:'Укажите причину...'},
+    {t:'text',lbl:'Личное дело (ссылка)',req:true,ph:'Ссылка'},
+    {t:'text',lbl:'Инвентарь (ссылка)',req:true,ph:'Ссылка'},
+  ]},
+};
+
+function openForm(type){
+  const f=FORMS[type];
+  const fieldsHTML=f.fields.map(fld=>{
+    let inp='';
+    if(fld.t==='select') inp=`<select><option value="">Выберите…</option>${fld.opts.map(o=>`<option>${o}</option>`).join('')}</select>`;
+    else if(fld.t==='textarea') inp=`<textarea placeholder="${fld.ph||''}"></textarea>`;
+    else inp=`<input type="${fld.t}" placeholder="${fld.ph||''}">`;
+    const hint=fld.hint?`<div class="field-hint">${fld.hint}</div>`:'';
+    return `<div class="field"><label>${fld.lbl}${fld.req?' <span>*</span>':''}</label>${inp}${hint}</div>`;
+  }).join('');
+  document.getElementById('formPanel').innerHTML=`
+    <div class="modal-lbl">${f.lbl}</div>
+    <div class="modal-title">${f.title}</div>
+    ${fieldsHTML}
+    <button class="modal-submit" onclick="submitForm()">Отправить</button>
+    <button class="modal-cancel" onclick="closeForm()">Отмена</button>`;
+  document.getElementById('formOverlay').classList.add('open');
+}
+function closeForm(){document.getElementById('formOverlay').classList.remove('open')}
+function submitForm(){closeForm();toast('Заявление отправлено. Ожидайте рассмотрения.')}
+
+// ─── NAV ───
+function goTo(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s-'+id).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  const map={home:0,departments:1,applications:2,requests:3,promotion:4,employees:5,profile:6};
+  const links=document.querySelectorAll('.nav-link');
+  if(links[map[id]])links[map[id]].classList.add('active');
+  window.scrollTo(0,0);
+  if(id==='departments')buildDepts();
+}
+
+// ─── EMPLOYEES NAV ───
+function empNav(page,btn){
+  document.querySelectorAll('.emp-sidebar .sidebar-item').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('[id^="emp-"]').forEach(el=>el.style.display='none');
+  document.getElementById('emp-'+page).style.display='block';
+}
+
+// ─── AUTH ───
+function showAuth(){document.getElementById('authOverlay').classList.add('open')}
+function closeAuth(){document.getElementById('authOverlay').classList.remove('open')}
+function doLogin(){
+  closeAuth();
+  const btn=document.getElementById('loginBtn');
+  btn.innerHTML=`<svg viewBox="0 0 24 24" width="13" height="13" style="fill:var(--green);flex-shrink:0"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>Jake Skyborn`;
+  btn.style.borderColor='var(--green-bd)';btn.style.color='var(--green)';
+  document.getElementById('profileLocked').style.display='none';
+  document.getElementById('profileContent').style.display='block';
+  toast('Добро пожаловать, Jake Skyborn');
+}
+
+// ─── TOAST ───
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast show';
+  clearTimeout(t._t);t._t=setTimeout(()=>t.className='toast',3000);
+}
+
+// ─── INIT ───
+buildDepts();
+renderReqs();
+renderPromos();
+</script>
+</body>
+</html>
